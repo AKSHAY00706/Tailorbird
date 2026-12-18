@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailorbird</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;600&family=Syne:wght@800&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="studio">
+  <div class="tape"></div>
+  <div class="door card">
+    <img src="/static/favicon.svg" alt="" width="56" height="56">
+    <h1>Your studio.</h1>
+    <label>Username <input id="user" autocomplete="username"></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+    <button id="login" class="primary">Sign in</button>
+  </div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

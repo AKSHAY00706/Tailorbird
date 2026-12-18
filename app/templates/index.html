@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailorbird</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;600&family=Syne:wght@800&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="{{ 'studio' if studio else 'guest' }}">
+  <div class="tape" aria-hidden="true"></div>
+  <header class="top">
+    <strong class="logo"><img src="/static/favicon.svg" alt="" width="30" height="30">Tailorbird{% if studio %} Studio{% endif %}</strong>
+    <span><nav class="themes" aria-label="Theme"><button data-set="light">Light</button><button data-set="paper">Paper</button><button data-set="denim">Denim</button><button data-set="chalk">Chalk</button><button data-set="brass">Brass</button></nav>{% if studio %}<button id="logout">Sign out</button>{% endif %}</span>
+  </header>
+  <main class="shell">
+    {% if studio %}<aside class="rail card"><h2>Saved</h2><ul id="history"></ul></aside>{% endif %}
+    <section class="inputs">
+      <div class="hero">
+        <h1>{% if studio %}Your bench.{% else %}Your resume, cut to fit the job.{% endif %}</h1>
+        <p class="note">{% if studio %}Details live on this computer only.{% else %}Nothing is stored on our server.{% endif %} Your text goes to an AI service to write the documents.</p>
+      </div>
+      <div class="card">
+        <h2><span>1</span> Your experience</h2>
+        {% if studio %}<div class="people"><select id="person" aria-label="Saved profile"></select><button id="newperson">New</button><button id="delperson">Delete</button></div>{% endif %}
+        <label>Upload PDF or DOCX <input id="file" type="file" accept=".pdf,.docx"></label>
+        {% if studio %}<label>Name | email | phone | city | links <input id="contact" maxlength="300" placeholder="Jane Doe | jane@mail.com | +00 00000 00000 | Pune | github.com/jane"></label>
+        <label>Skills <textarea id="skills" rows="3" maxlength="800"></textarea></label>{% endif %}
+        <label>Resume text (fix anything wrong) <textarea id="resume" rows="8" maxlength="8000"></textarea></label>
+        <label>Projects, certificates, anything else <textarea id="extra" rows="5" maxlength="3000"></textarea></label>
+        {% if studio %}<button id="save" class="primary">Save profile</button><button id="clear">Clear form</button>{% endif %}
+      </div>
+      <div class="card">
+        <h2><span>2</span> The job</h2>
+        <label>Job description <textarea id="job" rows="8" maxlength="5000"></textarea></label>
+        {% if studio %}<div class="two"><label>Tone <select id="tone"><option>plain</option><option>confident</option><option>warm</option><option>formal</option></select></label>
+        <label>Push hardest <input id="focus" maxlength="200" placeholder="e.g. security projects"></label></div>{% endif %}
+        <label>Resume length <select id="pages"><option value="1">1 page</option><option value="2">2 pages</option><option value="3">3 pages</option></select></label>
+        <button id="go" class="primary">Write my documents</button>
+      </div>
+    </section>
+    <section class="stage card">
+      <h2><span>3</span> The fit</h2>
+      <div class="bar">
+        <span class="seg"><button data-kind="resume">Resume</button><button data-kind="letter">Cover letter</button></span>
+        <span class="seg"><button data-mode="live">Live</button><button data-mode="pdf">PDF preview</button><button data-mode="edit">Edit text</button></span>
+      </div>
+      <div class="desk">
+        <div id="paper" class="paper classic"></div>
+        <iframe id="pdf" title="PDF preview" hidden></iframe>
+        <textarea id="out-resume" hidden></textarea>
+        <textarea id="out-letter" hidden></textarea>
+      </div>
+      <div class="bar">
+        <label>Layout <select id="style"><option>classic</option><option>modern</option><option>compact</option><option>minimal</option><option>executive</option></select></label>
+        <span><button data-fmt="pdf" class="primary">Download PDF</button><button data-fmt="docx">Download DOCX</button></span>
+      </div>
+      {% if studio %}<div class="bar"><input id="label" maxlength="100" placeholder="Company - role"><button id="savehist">Save to history</button></div>{% endif %}
+      <p id="missing"></p>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.studio { --ui:"DM Mono", ui-monospace, monospace; --head:"Bricolage Grotesque", system-ui, sans-serif; }
+.studio .shell { grid-template-columns:220px minmax(0, 1fr) minmax(0, 1.1fr); }
+.studio .card { border-top:3px solid var(--accent); border-radius:8px; }
+.studio label { text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; }
+.studio textarea, .studio input, .studio select { text-transform:none; letter-spacing:0; }
+.studio .hero h1 { letter-spacing:-.045em; }
+.rail { position:sticky; top:1rem; } .rail ul { list-style:none; margin:0; padding:0; max-height:70vh; overflow:auto; }
+.rail li { display:flex; border-bottom:1px solid var(--line); }
+.rail li button { flex:1; text-align:left; border:0; border-radius:0; font-weight:500; margin:0; padding:.6rem .2rem; }
+.rail small { display:block; opacity:.6; } .rail .x { flex:0; opacity:.6; }
+@media (max-width:1150px) { .studio .shell { grid-template-columns:1fr 1fr; } .rail { grid-column:1 / -1; position:static; } }
+.people { display:flex; gap:.4rem; align-items:center; margin-bottom:.6rem; }
+.people select { margin:0; flex:1; }
+.rail li.empty { display:block; border:0; opacity:.65; font-size:.85rem; padding:.6rem 0; }
+#missing { white-space:pre-line; }

@@ -1,0 +1,8 @@
+.env
+.venv/
+data/
+__pycache__/
+doctor_report.txt
+doctor_server.log
+*.db
+.github/

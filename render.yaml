@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tailorbird
+    runtime: docker
+    healthCheckPath: /health
+    envVars:
+      - key: APP_MODE
+        value: public
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"

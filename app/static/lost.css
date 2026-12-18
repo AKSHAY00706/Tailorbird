@@ -1,0 +1,9 @@
+.lost { min-height:80vh; display:grid; place-content:center; justify-items:center; text-align:center; gap:.4rem; padding:2rem; }
+.lost svg { width:min(340px, 80vw); color:var(--accent); }
+.thread { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-dasharray:14 10; animation:run 3s linear infinite; }
+@keyframes run { to { stroke-dashoffset:-96; } }
+@media (prefers-reduced-motion:reduce) { .thread { animation:none; } }
+.lost h1 { font:800 clamp(5rem, 18vw, 10rem)/.9 var(--head); letter-spacing:-.05em; margin:0; }
+.joke { font:700 1.4rem var(--head); margin:.4rem 0 0; }
+.home { margin-top:1rem; padding:.7rem 1.3rem; border-radius:8px; background:var(--accent); color:var(--on); font-weight:600; text-decoration:none; }
+.home:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
