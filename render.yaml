@@ -2,6 +2,7 @@ services:
   - type: web
     name: tailorbird
     runtime: docker
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: APP_MODE
