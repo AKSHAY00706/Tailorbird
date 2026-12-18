@@ -70,7 +70,7 @@ def generate(body: Job, request: Request):
     except openai.RateLimitError:
         raise HTTPException(429, "AI limit reached. Try again in a minute.")
     except openai.APIError as e:
-        print("AI error:", type(e).__name__, getattr(e, "status_code", ""), str(e)[:300])
+        print("AI error:", type(e).__name__, getattr(e, "status_code", ""), str(e)[:300], "| cause:", repr(getattr(e, "__cause__", None))[:300])
         raise HTTPException(502, "The AI service failed. Check your key and try again.")
     except (RuntimeError, ValueError):
         raise HTTPException(502, "No usable AI reply. Check your key and try again.")

@@ -93,7 +93,7 @@ def unsupported(text: str, source: str) -> list:
 
 def _chat(system: str, user: str, max_tokens: int, temperature: float) -> dict:
     nvidia = os.getenv("LLM_PROVIDER", "groq") == "nvidia"
-    key = os.getenv("NVIDIA_API_KEY" if nvidia else "GROQ_API_KEY")
+    key = (os.getenv("NVIDIA_API_KEY" if nvidia else "GROQ_API_KEY") or "").strip().strip("\"'")
     if not key:
         raise RuntimeError("No API key")
     url = "https://integrate.api.nvidia.com/v1" if nvidia else "https://api.groq.com/openai/v1"
