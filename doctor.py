@@ -135,7 +135,7 @@ else:
     check(not [t for t in tracked.splitlines() if t == ".env" or t.startswith("data/")], "no secrets already tracked")
     rc, _ = run(["git", "rev-parse", "HEAD"])
     if rc == 0:
-        rc, o = run(["git", "log", "--all", "--oneline", "-S", "gsk_"])
+        rc, o = run(["git", "log", "--all", "--oneline", "-G", "gsk_" + "[A-Za-z0-9]" * 8])
         check(not o.strip(), "no Groq key in git history", o[:200])
     rc, o = run(["git", "branch", "--show-current"])
     say(f"INFO  branch: {o or '(none yet)'}")
